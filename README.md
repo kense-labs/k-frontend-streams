@@ -1,6 +1,6 @@
 # k-frontend-streams
 
-K1357 · 网页流桥接 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1357 · 网页流桥接 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WHATWG ReadableStream 读锁与分块消费状态机，防止未释放锁或已取消流继续读取并跟踪剩余字节。
 
@@ -11,7 +11,7 @@ WHATWG ReadableStream 读锁与分块消费状态机，防止未释放锁或已�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import frontend_streams;`：
 
 ```sh
-k add kense-labs/k-frontend-streams --version "^0.1.0"
+k add kense-labs/k-frontend-streams --version "^0.1.1"
 k lock
 k audit
 ```
