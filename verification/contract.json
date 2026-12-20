@@ -1,0 +1,8 @@
+{
+  "scope": "WHATWG ReadableStream 读锁与分块消费状态机，防止未释放锁或已取消流继续读取并跟踪剩余字节。",
+  "domain": "流取消态、锁定态、剩余字节与请求块长共 48 组流读取验证。",
+  "mutant": [
+    "    if st.cancelled {",
+    "    if false {"
+  ]
+}
