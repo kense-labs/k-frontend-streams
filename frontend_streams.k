@@ -1,7 +1,7 @@
 namespace frontend_streams;
 
 import std;
-import .internal.core;
+import .internal.frontend_streams_core;
 
 struct ReadableStream {
     remaining: i64  = 64,
@@ -37,7 +37,7 @@ fn read_stream(st: ReadableStream&, chunk_size: i64) -> ReadChunk {
     if st.remaining == 0 {
         return ReadChunk { ok: true, rc: 0, bytes_read: 0, done: true };
     }
-    let take = core::min_i64(st.remaining, chunk_size);
+    let take = frontend_streams_core::min_i64(st.remaining, chunk_size);
     st.remaining -= take;
     return ReadChunk { ok: true, rc: 0, bytes_read: take, done: st.remaining == 0 };
 }
