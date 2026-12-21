@@ -16,7 +16,7 @@ struct ReadChunk {
     done:       bool = false,
 }
 
-fn streams_diagnostic(rc: i64) -> const u8[:] {
+inline fn streams_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "stream_cancelled"; }
     if rc == 2 { return "stream_reader_not_locked"; }
@@ -24,7 +24,7 @@ fn streams_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn read_stream(st: ReadableStream&, chunk_size: i64) -> ReadChunk {
+inline fn read_stream(st: ReadableStream&, chunk_size: i64) -> ReadChunk {
     if st.cancelled {
         return ReadChunk { ok: false, rc: 1, .. };
     }
